@@ -42,3 +42,40 @@ here are the ways withMetaMode() affects the state machine.
 [Any] ==withMetaMode(FALSE)=> Normal
 [Any] ==withMetaMode("mixed")=> Mixed
 ```
+
+---
+
+For reference: graphviz code for state machine
+
+```graphviz
+digraph metamodes {
+  graph [layout = dot]
+
+  node [fontname = "Helvetica", fontsize = "12pt"]
+  edge [fontname = "Helvetica", fontsize = "12pt", minlen = 3]
+
+  node [label = "Normal"]
+  normal
+
+  node [label = "Meta"]
+  meta
+
+  node [label = "Mixed"]
+  mixed
+
+  edge [label = "withMetaMode"]
+  normal -> meta
+  #meta   -> meta
+  mixed  -> meta
+
+  edge [label = "metaDispatch"]
+  #normal -> normal
+  meta   -> mixed
+  mixed  -> normal
+
+  edge [label = "metaExpr"]
+  #normal -> normal
+  #meta   -> meta
+  mixed  -> meta
+}
+```
